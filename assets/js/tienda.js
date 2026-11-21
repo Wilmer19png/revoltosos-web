@@ -20,6 +20,15 @@ const CONFIG = {
 };
 
 const P = window.PAGINA || { tipo: 'inicio' };
+
+// Si una foto no carga (p. ej. una pestaña abierta con el catálogo de antes de un cambio de nombre),
+// se muestra el logo y no el ícono de imagen rota. Solo una vez por imagen, para no entrar en bucle.
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!img || img.tagName !== 'IMG' || img.dataset.respaldo) return;
+  img.dataset.respaldo = '1';
+  img.src = '/assets/img/logo.jpg';
+}, true);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const pesos = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');

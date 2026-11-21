@@ -294,7 +294,7 @@ $o{contenido}
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 
-<script src="/assets/js/tienda.js?v=31"></script>
+<script src="/assets/js/tienda.js?v=32"></script>
 </body>
 </html>
 HTML
