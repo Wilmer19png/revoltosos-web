@@ -62,7 +62,7 @@ const PRODUCTOS_SUGERIDOS = ['codornices', 'codorniz-entera'];
 
 // Respaldo por si Supabase no responde: la tienda sigue mostrando lo principal.
 const RESPALDO = {
-  ajustes: { envio_gratis_desde: 120000, envio_base: 20000, envio_departamentos: {}, prioritario: 5000, pedido_minimo: 50000 },
+  ajustes: { envio_gratis_desde: 120000, envio_base: 20000, envio_departamentos: {}, prioritario: 5000, pedido_minimo: 0 },
   productos: [
     { id: 'codornices', nombre: 'Codornices deshidratadas', categoria: 'Codorniz', descripcion: 'Codorniz entera, deshidratada lentamente. Un solo ingrediente.', imagen: '/assets/img/productos/codornices-frasco-100g-600.jpg', ruta: '/codornices/', orden: 1 },
     { id: 'cajita-perros', nombre: 'Cajita para perros', categoria: 'Combos', descripcion: 'Patas de pollo, oreja de cerdo, codornicitas, codorniz entera y fémur de cerdo.', imagen: '/assets/img/productos/cajita-producto-fondo-blanco-600.jpg', ruta: '/cajita/', orden: 2 }

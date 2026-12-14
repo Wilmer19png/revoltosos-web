@@ -1213,12 +1213,13 @@ my $base = leer("$raiz/codornices/index.html");
 my ($carga) = $base =~ /(<!-- Pantalla de carga -->.*?\n<\/div>\n)/s or die 'No encontré la pantalla de carga en codornices/index.html';
 my ($iconos) = $base =~ /(<!-- Íconos reutilizables -->.*?<\/svg>\n)/s or die 'No encontré los íconos en codornices/index.html';
 
-# Combos retirados en noviembre de 2026 (migración 027): ya no se generan. Sus links viejos
-# (anuncios, WhatsApp) llevan al combo nuevo más parecido con las redirecciones de netlify.toml.
+# Combos de noviembre de 2026 (migración 027), retirados en diciembre (migración 035): ya no se
+# generan y vuelven los 13 combos de antes. Sus links (anuncios, WhatsApp) llevan al combo de antes
+# más parecido con las redirecciones de netlify.toml.
 my %RETIRADOS = map { $_ => 1 } qw(
-  combo-cerdo combo-codornicitas-patas combo-granja-revoltosa combo-res-codornicitas
-  combo-mordedor-revoltoso combo-michi-revoltoso combo-cerdito-revoltoso combo-huesos-snacks
-  combo-pollo-loco combo-revoltoso-variado combo-masticador-xl combo-codorniz-lover combo-huesos-revoltosos
+  combo-cerdito-crujiente combo-masticador-grande combo-despensa-crujiente combo-favoritos-revoltosos
+  combo-cerdo-patitas combo-doble-paleta combo-res-crujiente combo-patitas-compartir
+  combo-despensa-familiar combo-duo-masticador
 );
 
 for my $p (@productos) {

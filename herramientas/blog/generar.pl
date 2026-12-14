@@ -101,7 +101,7 @@ HTML
     fecha => '2026-11-13',
     foto => 'codornices-frasco-100g', alt => 'Frasco de codorniz deshidratada para perros y gatos',
     lectura => 4,
-    productos => ['codornices', 'codorniz-entera', 'mix-de-visceras', 'combo-favoritos-revoltosos'],
+    productos => ['codornices', 'codorniz-entera', 'mix-de-visceras', 'combo-codorniz-lover'],
     cuerpo => <<'HTML',
 <p>La codorniz es un ave pequeña que muchos perros y gatos nunca han probado. Justamente por eso se ha vuelto una de las proteínas favoritas para premiar: es sabrosa, ligera y distinta a lo de siempre.</p>
 
@@ -125,7 +125,7 @@ HTML
 
 <h2>¿La codorniz deshidratada tiene hueso?</h2>
 <p>Sí, la codorniz entera incluye sus huesos, que son pequeños y quedan crocantes al deshidratarse lentamente (no es lo mismo que un hueso cocinado). Si tu mascota come muy rápido o es muy pequeña, dásela en trozos.</p>
-<p>Si quieres combinar, el <a href="/combo-favoritos-revoltosos/">Combo Favoritos Revoltosos</a> trae un frasco de codornicitas de 100 g, 30 patas de pollo y una paleta de cerdo.</p>
+<p>Si quieres probar varias presentaciones, el <a href="/combo-codorniz-lover/">Combo Codorniz Lover</a> trae bolsa, frasco, vísceras y codorniz entera.</p>
 HTML
   },
   {
@@ -184,7 +184,7 @@ my %PRODUCTO = (
   'patas-de-pollo'       => ['Patas de pollo', 'patas-pollo-producto'],
   'oreja-de-cerdo'       => ['Oreja de cerdo', 'oreja-cerdo-producto'],
   'combos'               => ['Combos', 'combo-cerdo-foto'],
-  'combo-favoritos-revoltosos' => ['Combo Favoritos Revoltosos', 'codornices-frasco-100g'],
+  'combo-codorniz-lover' => ['Combo Codorniz Lover', 'codornices-bolsa-50g'],
 );
 
 sub esc { my $s = shift // ''; $s =~ s/&/&amp;/g; $s =~ s/</&lt;/g; $s =~ s/>/&gt;/g; $s =~ s/"/&quot;/g; return $s; }
