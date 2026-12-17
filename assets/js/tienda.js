@@ -60,17 +60,29 @@ const ICONO = {
 // Para llegar al envío gratis se sugieren codornices (bolsa, frasco o codorniz entera).
 const PRODUCTOS_SUGERIDOS = ['codornices', 'codorniz-entera'];
 
-// Respaldo por si Supabase no responde: la tienda sigue mostrando lo principal.
+// Respaldo: SOLO se usa si Supabase falla o no responde (mientras llega el catálogo se ve «Cargando…»).
+// Al cambiar en el gestor el precio de la cajita, la bolsa de 50 g o el frasco de 100 g, o los ajustes
+// de envío y regalo, hay que cambiarlos también aquí. Última revisión contra Supabase: 2026-12-17.
 const RESPALDO = {
-  ajustes: { envio_gratis_desde: 120000, envio_base: 20000, envio_departamentos: {}, prioritario: 5000, pedido_minimo: 0 },
+  ajustes: { envio_gratis_desde: 120000, envio_base: 20000, envio_departamentos: {}, prioritario: 5000, pedido_minimo: 0,
+    regalo_desde: 150000, regalo_variante: 'codornices-bolsa-50g',
+    envio_ciudades: {
+      'Antioquia|Barbosa': 15000, 'Antioquia|Bello': 15000, 'Antioquia|Caldas': 15000, 'Antioquia|Copacabana': 15000,
+      'Antioquia|Envigado': 15000, 'Antioquia|Girardota': 15000, 'Antioquia|Itagüí': 15000, 'Antioquia|La Estrella': 15000,
+      'Antioquia|Medellín': 15000, 'Antioquia|Sabaneta': 15000, 'Atlántico|Barranquilla': 15000, 'Bogotá D.C.|Bogotá D.C.': 15000,
+      'Bolívar|Cartagena de Indias': 15000, 'Boyacá|Tunja': 15000, 'Caldas|Manizales': 15000, 'Cauca|Popayán': 15000,
+      'Huila|Neiva': 15000, 'Magdalena|Santa Marta': 15000, 'Meta|Villavicencio': 15000, 'Nariño|Pasto': 15000,
+      'Norte de Santander|San José de Cúcuta': 15000, 'Quindío|Armenia': 15000, 'Risaralda|Dosquebradas': 12500, 'Risaralda|Pereira': 12000,
+      'Santander|Bucaramanga': 15000, 'Tolima|Ibagué': 15000, 'Valle del Cauca|Santiago de Cali': 15000
+    } },
   productos: [
     { id: 'codornices', nombre: 'Codornices deshidratadas', categoria: 'Codorniz', descripcion: 'Codorniz entera, deshidratada lentamente. Un solo ingrediente.', imagen: '/assets/img/productos/codornices-frasco-100g-600.jpg', ruta: '/codornices/', orden: 1 },
     { id: 'cajita-perros', nombre: 'Cajita para perros', categoria: 'Combos', descripcion: 'Patas de pollo, oreja de cerdo, codornicitas, codorniz entera y fémur de cerdo.', imagen: '/assets/img/productos/cajita-producto-fondo-blanco-600.jpg', ruta: '/cajita/', orden: 2 }
   ],
   variantes: [
-    { id: 'codornices-bolsa-50g', producto_id: 'codornices', nombre: 'Bolsa 50 g', detalle: 'Para probar', precio: 22900, precio_antes: null, orden: 1, imagen: '/assets/img/productos/codornices-bolsa-50g-600.jpg' },
-    { id: 'codornices-frasco-100g', producto_id: 'codornices', nombre: 'Frasco 100 g', detalle: 'Aprox. 30 codornices', precio: 38900, precio_antes: null, orden: 2, imagen: '/assets/img/productos/codornices-frasco-100g-600.jpg' },
-    { id: 'cajita-perros', producto_id: 'cajita-perros', nombre: 'Cajita · 5 snacks', detalle: '5 snacks distintos', precio: 95900, precio_antes: null, orden: 1 }
+    { id: 'codornices-bolsa-50g', producto_id: 'codornices', nombre: 'Bolsa 50 g', detalle: 'Para probar', precio: 18900, precio_antes: null, orden: 1, imagen: '/assets/img/productos/codornices-bolsa-50g-600.jpg' },
+    { id: 'codornices-frasco-100g', producto_id: 'codornices', nombre: 'Frasco 100 g', detalle: 'Aprox. 30 codornices', precio: 34900, precio_antes: null, orden: 2, imagen: '/assets/img/productos/codornices-frasco-100g-600.jpg' },
+    { id: 'cajita-perros', producto_id: 'cajita-perros', nombre: 'Cajita · 5 snacks', detalle: '5 snacks distintos', precio: 72900, precio_antes: 97200, orden: 1 }
   ]
 };
 
@@ -145,20 +157,34 @@ async function descargarCatalogo() {
 
 // Se muestra al instante lo guardado en esta visita y siempre se actualiza por detrás,
 // para que los cambios del gestor (precios, etiquetas, productos) se vean al recargar.
+// En la primera visita no hay nada guardado: se ve «Cargando…» (nunca un precio provisional) y el
+// respaldo entra solo si Supabase falla o tarda más de ESPERA_CATALOGO.
+const ESPERA_CATALOGO = 10000;
 async function cargarCatalogo(alCambiar) {
   let guardado = null;
   try { guardado = JSON.parse(leer('rv-catalogo') || 'null'); } catch (e) {}
-  indexar(guardado && guardado.datos ? guardado.datos : RESPALDO);
-  try {
-    const datos = await descargarCatalogo();
+  indexar(guardado && guardado.datos ? guardado.datos : { productos: [], variantes: [] });
+  const bajada = descargarCatalogo().then((datos) => {
     guardar('rv-catalogo', JSON.stringify({ en: Date.now(), datos }));
     indexar(datos);
-  } catch (e) { /* se queda con lo que había */ }
+    preciosDeRespaldo = false;
+  });
+  let aTiempo = true;
+  await Promise.race([bajada, new Promise((ok, mal) => setTimeout(mal, ESPERA_CATALOGO))]).catch(() => { aTiempo = false; });
+  if (!aTiempo) {
+    if (!T.variantes.length) { indexar(RESPALDO); preciosDeRespaldo = true; }
+    // Si llega tarde, se corrigen los precios (sin celebrar metas: el cliente no agregó nada).
+    bajada.then(() => { primeraPintada = true; alCambiar(); }).catch(() => {});
+  }
   catalogoListo = true;
   alCambiar();
 }
+// Con precios de respaldo el píxel manda los eventos sin valor, para no reportar uno viejo.
+let preciosDeRespaldo = false;
+const valorPixel = (n) => (preciosDeRespaldo ? {} : { value: n, currency: 'COP' });
 // Mientras llega el catálogo, un producto que no está en lo guardado dice «Cargando…», no «no disponible».
 let catalogoListo = false;
+const cargandoCatalogo = () => !catalogoListo && !T.variantes.length;
 
 const prodDe = (v) => T.prodPorId[v.producto_id];
 const nombreLargo = (v) => prodDe(v).nombre + ' · ' + v.nombre;
@@ -250,7 +276,7 @@ function agregar(id, n, opciones) {
   if (!v) return;
   carrito[id] = Math.min(20, (carrito[id] || 0) + (n || 1));
   guardarCarrito();
-  track('AddToCart', { content_ids: [id], content_type: 'product', content_name: nombreLargo(v), num_items: n || 1, value: v.precio * (n || 1), currency: 'COP' });
+  track('AddToCart', Object.assign({ content_ids: [id], content_type: 'product', content_name: nombreLargo(v), num_items: n || 1 }, valorPixel(v.precio * (n || 1))));
   actualizar();
   $$('[data-contador]').forEach((c) => { c.classList.remove('rv-salto'); void c.offsetWidth; c.classList.add('rv-salto'); });
   if (!(opciones && opciones.silencioso)) avisoAgregado(v, n || 1);
@@ -624,6 +650,7 @@ function pintarCatalogo() {
   const caja = $('#catalogo-lista');
   if (!caja) return;
   const filtros = $('#filtro-cat');
+  if (cargandoCatalogo()) { caja.innerHTML = '<p class="catalogo-vacio cargando-txt" role="status">Cargando…</p>'; return; }
   // Ventanas (migración 030): en este orden; «Todos» de primero; una categoría nueva del gestor va al final.
   const cats = [];
   T.variantes.forEach((v) => { const c = prodDe(v).categoria; if (cats.indexOf(c) < 0) cats.push(c); });
@@ -1199,6 +1226,10 @@ function pintarCarrito() {
   $('[data-carrito-n]', d).textContent = k.unidades ? '(' + k.unidades + ')' : '';
   $('[data-carrito-pie]', d).hidden = !k.unidades;
   const cuerpo = $('[data-carrito-cuerpo]', d);
+  if (cargandoCatalogo() && Object.keys(carrito).length) {
+    cuerpo.innerHTML = '<div class="carrito-vacio"><p class="cargando-txt" role="status">Cargando tu carrito…</p></div>';
+    return;
+  }
   if (!k.unidades) {
     cuerpo.innerHTML = '<div class="carrito-vacio"><p>Tu carrito está vacío.</p><a class="btn" href="/#catalogo">Ver los snacks</a></div>';
     return;
@@ -1523,7 +1554,7 @@ function abrirPedido() {
   if (!checkoutIniciado) {
     checkoutIniciado = true;
     const k = cuentas();
-    track('InitiateCheckout', { content_ids: k.ls.map((l) => l.v.id), content_type: 'product', num_items: k.unidades, value: k.neto, currency: 'COP' });
+    track('InitiateCheckout', Object.assign({ content_ids: k.ls.map((l) => l.v.id), content_type: 'product', num_items: k.unidades }, valorPixel(k.neto)));
   }
 }
 
@@ -2569,7 +2600,7 @@ cargarCatalogo(pintarTodo).then(() => {
   precargarGaleria(); // por si el catálogo sumó fotos subidas desde el gestor
   if (P.tipo === 'producto' && P.productoId) {
     const vs = variantesDelProducto();
-    if (vs.length) track('ViewContent', { content_ids: vs.map((v) => v.id), content_type: 'product', content_name: P.productoId, value: vs[0].precio, currency: 'COP' });
+    if (vs.length) track('ViewContent', Object.assign({ content_ids: vs.map((v) => v.id), content_type: 'product', content_name: P.productoId }, valorPixel(vs[0].precio)));
   }
   iniciarPruebaSocial();
 });

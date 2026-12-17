@@ -1668,7 +1668,7 @@ $iconos
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 
-<script src="/assets/js/tienda.js?v=32"></script>
+<script src="/assets/js/tienda.js?v=33"></script>
 </body>
 </html>
 HTML
