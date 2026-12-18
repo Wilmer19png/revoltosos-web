@@ -915,9 +915,9 @@ my @productos = (
   #     Las tres con su foto aprobada (Mini cenital-v1, Mediana ia-v4, Grande v2). ------------------------
   {
     id => 'caja-navidad-mini', ruta => 'caja-navidad-mini', nombre => 'Caja Navidad Mini', corto => 'la Caja Navidad Mini',
-    sin_separado => 1, navidad => 1, foto => 'caja-navidad-mini', ancho => 1254,
-    alt_foto => 'Caja Navidad Mini Revoltosos vista desde arriba: bolsa de codornicitas, oreja de cerdo y 5 patas de pollo',
-    miniaturas => galeria('caja-navidad-mini', 'Caja Navidad Mini Revoltosos vista desde arriba', 'codornicitas', 'patas', 'oreja'),
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-mini-llena', ancho => 1254,
+    alt_foto => 'Caja Navidad Mini Revoltosos abierta: bolsa de codornicitas, bolsa de 5 patas de pollo y oreja de cerdo',
+    miniaturas => galeria('caja-navidad-mini-llena', 'Caja Navidad Mini Revoltosos abierta', 'codornicitas', 'patas', 'oreja'),
     antetitulo => 'Caja de Navidad · razas pequeñas',
     descripcion => '1 bolsa de codornicitas de 50 g, 5 patas de pollo y 1 oreja de cerdo, en una caja con decoración navideña. Un regalo a la medida de un perro pequeño.',
     meta => 'Caja Navidad Mini para perros pequeños: codornicitas, 5 patas de pollo y oreja de cerdo deshidratados, en caja navideña. Sin conservantes. Pagas al recibir.',
@@ -948,9 +948,9 @@ my @productos = (
   },
   {
     id => 'caja-navidad-mediana', ruta => 'caja-navidad-mediana', nombre => 'Caja Navidad Mediana', corto => 'la Caja Navidad Mediana',
-    sin_separado => 1, navidad => 1, foto => 'caja-navidad-mediana', ancho => 1254,
-    alt_foto => 'Caja Navidad Mediana Revoltosos abierta: bolsa de codornicitas, 2 codornices enteras, patas de pollo y paleta de cerdo',
-    miniaturas => galeria('caja-navidad-mediana', 'Caja Navidad Mediana Revoltosos abierta', 'codornicitas', 'entera', 'patas', 'paleta'),
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-mediana-llena', ancho => 1254,
+    alt_foto => 'Caja Navidad Mediana Revoltosos abierta: bolsa de codornicitas, 2 codornices enteras, tarro de patas de pollo y paleta de cerdo, junto a una caja envuelta con moño',
+    miniaturas => galeria('caja-navidad-mediana-llena', 'Caja Navidad Mediana Revoltosos abierta', 'codornicitas', 'entera', 'patas', 'paleta'),
     antetitulo => 'Caja de Navidad · razas medianas',
     descripcion => '1 bolsa de codornicitas de 50 g, 2 codornices enteras, 10 patas de pollo y 1 paleta de cerdo, en una caja con decoración navideña.',
     meta => 'Caja Navidad Mediana para perros medianos: codornicitas, 2 codornices enteras, 10 patas de pollo y paleta de cerdo deshidratados, en caja navideña. Pagas al recibir.',
@@ -978,9 +978,9 @@ my @productos = (
   },
   {
     id => 'caja-navidad-grande', ruta => 'caja-navidad-grande', nombre => 'Caja Navidad Grande', corto => 'la Caja Navidad Grande',
-    sin_separado => 1, navidad => 1, foto => 'caja-navidad-grande', ancho => 1254,
-    alt_foto => 'Caja Navidad Grande Revoltosos abierta: frasco de codornicitas, oreja de cerdo, patas de pollo, fémur y húmero de res',
-    miniaturas => galeria('caja-navidad-grande', 'Caja Navidad Grande Revoltosos abierta', 'frasco', 'patas', 'oreja', 'humero_res', 'femur_res'),
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-grande-llena', ancho => 1254,
+    alt_foto => 'Caja Navidad Grande Revoltosos abierta: frasco de codornicitas, tarro de patas de pollo, oreja de cerdo, fémur y húmero de res',
+    miniaturas => galeria('caja-navidad-grande-llena', 'Caja Navidad Grande Revoltosos abierta', 'frasco', 'patas', 'oreja', 'humero_res', 'femur_res'),
     antetitulo => 'Caja de Navidad · razas grandes',
     descripcion => '1 frasco de codornicitas de 100 g, 10 patas de pollo, 1 oreja de cerdo, 1 húmero de res y 1 fémur de res, en una caja con decoración navideña. Para perros grandes que muerden en serio.',
     meta => 'Caja Navidad Grande para perros grandes: codornicitas 100 g, 10 patas de pollo, oreja de cerdo, húmero y fémur de res deshidratados, en caja navideña. Pagas al recibir.',
