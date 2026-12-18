@@ -111,7 +111,7 @@ function indexar(datos) {
 
 // «Trae» de un combo: [{ texto, foto }] en el orden de sus snacks. «30 unidades» × 2 → «60 patas de pollo».
 // Plural de la primera palabra: paleta → paletas, fémur → fémures, codorniz → codornices, patas → patas.
-const plural = (s) => s.replace(/^(\S+)/, (w) => (/s$/i.test(w) ? w : /z$/i.test(w) ? w.slice(0, -1) + 'ces' : /[aeiouáéíóú]$/i.test(w) ? w + 's' : w + 'es'));
+const plural = (s) => s.replace(/^(\S+)/, (w) => (/s$/i.test(w) ? w : /z$/i.test(w) ? w.slice(0, -1) + 'ces' : /[aeiouáéíóú]$/i.test(w) ? w + 's' : w + 'es')).replace(/ entera\b/, ' enteras');
 function queTrae(comboId) {
   return (T.componentes[comboId] || []).map((c) => {
     const v = T.porId[c.componente_id];

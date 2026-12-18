@@ -125,7 +125,7 @@ HTML
 
 <h2>¿La codorniz deshidratada tiene hueso?</h2>
 <p>Sí, la codorniz entera incluye sus huesos, que son pequeños y quedan crocantes al deshidratarse lentamente (no es lo mismo que un hueso cocinado). Si tu mascota come muy rápido o es muy pequeña, dásela en trozos.</p>
-<p>Si quieres probar varias presentaciones, el <a href="/combo-codorniz-lover/">Combo Codorniz Lover</a> trae bolsa, frasco, vísceras y codorniz entera.</p>
+<p>Si quieres probar varias presentaciones, el <a href="/combo-codorniz-lover/">Combo Codorniz Lover</a> trae bolsa, frasco, vísceras y 2 codornices enteras.</p>
 HTML
   },
   {
@@ -294,7 +294,7 @@ $o{contenido}
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 
-<script src="/assets/js/tienda.js?v=35"></script>
+<script src="/assets/js/tienda.js?v=36"></script>
 </body>
 </html>
 HTML
