@@ -1532,7 +1532,7 @@ COMBINA
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght\@400;500;600;700;800&display=swap">
 $precarga<link rel="stylesheet" href="/assets/css/landing.css?v=10">
-<link rel="stylesheet" href="/assets/css/tienda.css?v=28">
+<link rel="stylesheet" href="/assets/css/tienda.css?v=29">
 
 <!-- Generada con herramientas/landings/generar.pl: los cambios van allá, no aquí. -->
 <script>
@@ -1771,7 +1771,7 @@ $iconos
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 
-<script src="/assets/js/tienda.js?v=34"></script>
+<script src="/assets/js/tienda.js?v=35"></script>
 </body>
 </html>
 HTML

@@ -58,7 +58,9 @@ body { overflow-x: clip; }
 @media (max-width: 400px) { .envio-barra p { font-size: 13px; } }
 .envio-barra p svg { flex: none; color: var(--rosa); }
 .envio-barra strong { color: var(--rosa); }
-.riel { height: 10px; border-radius: 99px; background: var(--hueso-2); overflow: hidden; }
+.riel { position: relative; height: 10px; border-radius: 99px; background: var(--hueso-2); overflow: hidden; }
+.riel-marca { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--tinta-2); opacity: .45; }
+.riel-marca.pasada { background: #FFFFFF; opacity: .9; }
 .riel span { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--rosa); transition: width .5s cubic-bezier(.2,.9,.3,1.2), background-color .4s ease; }
 .envio-barra.casi .riel span { background: var(--mostaza); }
 .envio-barra.gratis { background: var(--salvia); color: #FFFFFF; }

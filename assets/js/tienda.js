@@ -443,18 +443,21 @@ function pintarMetas(el, k, conEtiquetas) {
   camino.setAttribute('aria-label', 'Metas cumplidas: ' + hechas + ' de ' + lista.length);
 }
 
-// Barra de arriba: una meta a la vez. Primero completar el pedido; cuando se llena, la barra
-// empieza de nuevo hacia el envío gratis, y después hacia el regalo.
+// Barra de arriba: primero completar el pedido (si hay mínimo); después una sola barra de $0 a la
+// meta final (el regalo, o el envío gratis si no hay regalo), con una marca donde queda el envío
+// gratis. Así la barra siempre es proporcional a lo que lleva el carrito, aunque el envío ya sea
+// gratis por un combo.
 function pintarBarraEnvio(el, k) {
   if (!el.dataset.listo) {
     el.innerHTML = '<div class="envio-barra-in"><p>' + ICONO.camion + '<span data-msg aria-live="polite"></span></p>' +
-      '<div class="riel" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span></div></div>';
+      '<div class="riel" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span><i class="riel-marca" hidden></i></div></div>';
     el.dataset.listo = '1';
   }
   const A = T.ajustes;
   const envioDesde = Number(A.envio_gratis_desde) || 0;
   const clamp = (x) => Math.max(0, Math.min(1, x));
-  let msg, f, etiqueta;
+  const metaFinal = Math.max(envioDesde, k.regaloDesde || 0) || 1;
+  let msg, f, etiqueta, conMarca = false;
   if (!k.unidades) {
     // Una sola línea en celular: textos cortos, la barra no debe robar pantalla.
     msg = (k.minimo ? 'Mín. <strong>' + pesos(k.minimo) + '</strong> · ' : '') + 'Envío <strong>GRATIS</strong> desde ' + pesos(envioDesde);
@@ -464,11 +467,10 @@ function pintarBarraEnvio(el, k) {
     f = k.subtotal / k.minimo; etiqueta = 'Avance hacia el pedido mínimo';
   } else if (!k.gratis) {
     msg = 'Te faltan <strong>' + pesos(k.falta) + '</strong> para el envío GRATIS';
-    const desde = Math.min(k.minimo, envioDesde);
-    f = (k.neto - desde) / Math.max(1, envioDesde - desde); etiqueta = 'Avance hacia el envío gratis';
+    f = k.neto / metaFinal; conMarca = true; etiqueta = 'Avance hacia el envío gratis';
   } else if (k.regaloDesde && !k.regalo) {
     msg = '<strong>¡Envío GRATIS!</strong> Faltan <strong>' + pesos(k.faltaRegalo) + '</strong> para tu regalo';
-    f =(k.neto - envioDesde) / Math.max(1, k.regaloDesde - envioDesde); etiqueta = 'Avance hacia el regalo';
+    f = k.neto / metaFinal; conMarca = true; etiqueta = 'Avance hacia el regalo';
   } else {
     msg = '<strong>' + (k.regalo ? '¡Envío GRATIS y regalo desbloqueados!' : '¡Desbloqueaste el envío GRATIS!') + '</strong>';
     f = 1; etiqueta = 'Metas cumplidas';
@@ -481,6 +483,13 @@ function pintarBarraEnvio(el, k) {
   riel.setAttribute('aria-valuenow', String(pct));
   riel.setAttribute('aria-label', etiqueta);
   $('span', riel).style.width = (k.unidades ? Math.max(3, pct) : 0) + '%';
+  // Marca del envío gratis dentro de la barra (solo si el regalo queda más allá).
+  const marca = $('.riel-marca', riel);
+  marca.hidden = !(conMarca && envioDesde > 0 && envioDesde < metaFinal);
+  if (!marca.hidden) {
+    marca.style.left = (100 * envioDesde / metaFinal) + '%';
+    marca.classList.toggle('pasada', k.gratis);
+  }
 }
 
 /* Celebración al cumplir una meta: insignia, confeti y vibración. Al llegar al regalo, la ruleta. */
