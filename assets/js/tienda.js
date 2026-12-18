@@ -565,6 +565,36 @@ function mostrarBarra() {
   if (!barra) return;
   const conCarrito = P.tipo === 'producto' || cuentas().unidades > 0;
   barra.classList.toggle('visible', conCarrito && !barraTapada);
+  pintarBarraCompra();
+}
+
+// Celular, página de producto: «Agregar» y «Pedir ahora» siempre a la vista, sin bajar. Usan los mismos
+// botones del bloque de compra. Si ya hay carrito y la persona pasó ese bloque, queda «Finalizar pedido».
+let barraCompra = null;
+function pintarBarraCompra() {
+  if (!barraCompra) return;
+  const pedir = $('#compra-pedir');
+  const disponible = !$('#compra-agregar').closest('[data-solo-disponible]').hidden && !!compra.variante;
+  const sePide = !!pedir && !pedir.hidden;
+  const ver = disponible && (barraTapada || !cuentas().unidades);
+  barraCompra.hidden = !ver;
+  $('[data-bc-pedir]', barraCompra).hidden = !sePide;
+  $('[data-bc-agregar]', barraCompra).textContent = sePide ? 'Agregar' : $('#compra-agregar').textContent;
+  document.body.classList.toggle('con-barra-compra', ver);
+}
+
+function iniciarBarraCompra() {
+  if (!$('#compra-agregar') || !document.body.classList.contains('pag-producto')) return;
+  const b = document.createElement('div');
+  b.className = 'barra-compra';
+  b.hidden = true;
+  b.innerHTML = '<button type="button" class="bc-agregar" data-bc-agregar>Agregar</button>' +
+    '<button type="button" class="bc-pedir" data-bc-pedir><span>Pedir ahora</span><small>Hoy pagas $0 · pagas al recibir</small></button>';
+  $('[data-bc-agregar]', b).addEventListener('click', () => $('#compra-agregar').click());
+  $('[data-bc-pedir]', b).addEventListener('click', () => $('#compra-pedir').click());
+  document.body.appendChild(b);
+  barraCompra = b;
+  pintarBarraCompra();
 }
 
 function pintarBarraFija(k) {
@@ -873,8 +903,20 @@ function pintarCompra() {
   $('#compra-cantidad').textContent = compra.cantidad;
   const gratisTxt = $('[data-envio-gratis-desde]');
   if (gratisTxt) gratisTxt.textContent = pesos(T.ajustes.envio_gratis_desde);
-  if (caja) caja.dataset.variante = v.id;
+  if (caja) { caja.dataset.variante = v.id; caja.classList.toggle('con-tallas', vs.length > 1); }
+  // Una línea de envío pegada al precio (solo se ve en celular; en computador está el recuadro verde).
+  let envio = $('#compra-envio');
+  if (!envio) {
+    envio = document.createElement('p');
+    envio.id = 'compra-envio';
+    envio.className = 'compra-envio';
+    $('#compra-precio').after(envio);
+  }
+  const desde = Number(T.ajustes.envio_gratis_desde);
+  envio.innerHTML = '<svg width="20" height="20" aria-hidden="true"><use href="#i-camion"/></svg><span>' +
+    (v.envio_gratis || v.precio >= desde ? 'Envío GRATIS incluido a toda Colombia' : 'Envío a toda Colombia · GRATIS desde ' + pesos(desde)) + '</span>';
   pintarCompraPaquete(v);
+  pintarBarraCompra();
   // Al cambiar de tamaño se muestra su foto: la miniatura marcada con data-variante,
   // o la foto propia del tamaño (columna Foto en el gestor).
   if (compra.foto !== v.id) {
@@ -2611,6 +2653,7 @@ iniciarBuscador();
 crearDialogos();
 iniciarCarrito();
 iniciarCompra();
+iniciarBarraCompra();
 iniciarBarraFija();
 precargarGaleria();
 cargarCatalogo(pintarTodo).then(() => {

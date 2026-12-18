@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/landing.css?v=10">
-<link rel="stylesheet" href="/assets/css/tienda.css?v=29">
+<link rel="stylesheet" href="/assets/css/tienda.css?v=30">
 
 <script>
   // Página para los productos sin landing propia: /producto/?p=patas-pollo
   window.PAGINA = { tipo: 'producto', generico: true, productoId: new URLSearchParams(location.search).get('p') || '' };
 </script>
 </head>
-<body>
+<body class="pag-producto">
 
 <!-- Íconos reutilizables -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -181,6 +181,6 @@
   </div>
 </div>
 
-<script src="/assets/js/tienda.js?v=36"></script>
+<script src="/assets/js/tienda.js?v=37"></script>
 </body>
 </html>

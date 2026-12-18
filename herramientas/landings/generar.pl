@@ -116,9 +116,9 @@ my @HUESOS_COMO = (
   ['Retira los huesos cuando queden pequeños', ' o con puntas, para que no los traguen enteros.'],
   ['Agua fresca a la mano', ' y todo guardado en un lugar fresco y seco.'],
 );
-# Cajas de Navidad: último día de despacho. Se esconde solo desde el 23 de diciembre de 2026 (hora de Colombia),
+# Cajas de Navidad: aviso de pedir a tiempo. Se esconde solo desde el 23 de diciembre de 2026 (hora de Colombia),
 # porque las cajas se siguen vendiendo después de Navidad.
-my $AVISO_NAVIDAD = qq{        <div class="aviso-gratis aviso-navidad"><svg width="26" height="26" aria-hidden="true"><use href="#i-casa"/></svg><span><strong>Último día de despacho antes de Navidad: 22 de diciembre</strong><span>Pide a tiempo si es para regalar en Nochebuena.</span></span></div>
+my $AVISO_NAVIDAD = qq{        <div class="aviso-gratis aviso-navidad"><svg width="26" height="26" aria-hidden="true"><use href="#i-casa"/></svg><span><strong>Pide a tiempo si es para regalar en Navidad</strong></span></div>
         <script>if (Date.now() >= Date.parse('2026-12-23T00:00:00-05:00')) document.currentScript.previousElementSibling.hidden = true;</script>
 };
 my @PREGUNTA_ENVIO_COMBO = (['¿Si le sumo otros snacks pago envío?', 'No. Si tu pedido lleva este combo, todo el pedido viaja sin costo de envío.']);
@@ -1532,7 +1532,7 @@ COMBINA
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght\@400;500;600;700;800&display=swap">
 $precarga<link rel="stylesheet" href="/assets/css/landing.css?v=10">
-<link rel="stylesheet" href="/assets/css/tienda.css?v=29">
+<link rel="stylesheet" href="/assets/css/tienda.css?v=30">
 
 <!-- Generada con herramientas/landings/generar.pl: los cambios van allá, no aquí. -->
 <script>
@@ -1541,7 +1541,7 @@ $precarga<link rel="stylesheet" href="/assets/css/landing.css?v=10">
 </script>
 <noscript><style>#cargando{display:none}</style></noscript>
 </head>
-<body>
+<body class="pag-producto">
 
 $carga
 $iconos
@@ -1771,7 +1771,7 @@ $iconos
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 
-<script src="/assets/js/tienda.js?v=36"></script>
+<script src="/assets/js/tienda.js?v=37"></script>
 </body>
 </html>
 HTML

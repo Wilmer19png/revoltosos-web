@@ -795,3 +795,79 @@ dialog.panel:focus, dialog.panel:focus-visible { outline: none; }
   .metas-nodo.hecho, .rv-desbloqueo, .rv-sube, .rv-meneo-1, .ruleta-v, .ruleta-girar, .ruleta-aro, .ruleta-aro i, .ruleta-rayos, .ruleta-puntero, .ruleta-porcion img, .ruleta-premio { animation: none !important; }
   .ruleta-chispas { display: none !important; }
 }
+
+/* ---------- Producto en celular: foto, precio, envío y botones a la vista sin bajar ---------- */
+.compra-envio, .barra-compra { display: none; }
+@media (max-width: 859px) {
+  .pag-producto { --alto: 1vh; }
+  @supports (height: 1svh) { .pag-producto { --alto: 1svh; } }
+  .pag-producto .anuncio { display: none; }
+  .pag-producto .cookies { font-size: 12px; padding: 3px 12px; }
+  .pag-producto .cookies button { min-height: 30px; padding: 0 12px; }
+  .pag-producto .cab-fila { padding: 2px 8px; }
+  .pag-producto .cab-logo img { width: 42px; height: 42px; }
+  .pag-producto .envio-barra { padding: 5px 16px 7px; }
+  .pag-producto .envio-barra p { margin: 0 0 4px; font-size: 12.5px; }
+  .pag-producto .riel { height: 5px; }
+
+  .pag-producto #comprar { padding: 10px 0 28px !important; }
+  .pag-producto .compra { gap: 10px; }
+  .pag-producto .galeria-p { --foto: calc(38 * var(--alto)); display: flex; gap: 8px; }
+  .pag-producto .con-tallas .galeria-p { --foto: calc(32.4 * var(--alto)); }
+  .pag-producto .galeria-p .principal { flex: 1; min-width: 0; height: var(--foto); max-height: calc(100vw - 97px); aspect-ratio: auto; border-radius: 18px; }
+  .pag-producto .galeria-p .sello-gira { display: none; }
+  .pag-producto .miniaturas { flex-direction: column; margin: 0; max-height: min(var(--foto), calc(100vw - 97px)); overflow: hidden auto; gap: 6px; }
+  .pag-producto .miniaturas::-webkit-scrollbar { display: none; }
+  .pag-producto .miniaturas button { width: 57px; height: 57px; }
+
+  /* Orden: nombre, estrellas, precio, tamaños, envío; la descripción y lo demás, debajo. */
+  .pag-producto .compra-info { gap: 9px; }
+  .pag-producto .compra-info > * { order: 7; }
+  .pag-producto .compra-info > div:first-child { display: contents; }
+  .pag-producto .compra-info .antetitulo { display: none; }
+  .pag-producto .compra-info h1 { order: 1; margin: 0; font-size: 25px; line-height: 1.05; }
+  .pag-producto .compra-info .resumen-resenas { order: 2; margin: -5px 0 0; font-size: 13px; }
+  .pag-producto .compra-info #compra-no-disponible { order: 2; }
+  .pag-producto .compra-info .precio-grande, .pag-producto .compra-info .opciones { order: 3; }
+  .pag-producto .compra-info .compra-envio { order: 4; display: flex; align-items: center; gap: 7px; margin: 0; padding-right: 42px; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--salvia); }
+  .compra-envio svg { flex: none; }
+  .pag-producto .compra-info .compra-paquete { order: 5; margin: 0; }
+  .pag-producto .compra-info .desc { order: 6; margin: 4px 0 0; }
+
+  .pag-producto .precio-grande { align-items: center; gap: 3px 9px; }
+  .pag-producto .precio-grande strong { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.02em; color: var(--rosa); }
+  .pag-producto .precio-grande s { font-size: 17px; font-weight: 600; text-decoration-thickness: 2px; }
+  .pag-producto .chip-ahorro { background: var(--salvia); color: #FFFFFF; white-space: nowrap; }
+  .pag-producto .nota-precio { font-size: 11.5px; margin: 0; }
+
+  .pag-producto .opciones legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pag-producto .opciones-lista { flex-direction: row; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .pag-producto .opciones-lista::-webkit-scrollbar { display: none; }
+  .pag-producto .opcion { flex: 1 0 auto; min-width: 100px; min-height: 46px; padding: 7px 10px; flex-direction: column; align-items: flex-start; gap: 0; border-radius: 12px; }
+  .pag-producto .opcion .radio, .pag-producto .opcion .etq, .pag-producto .opcion .nom span, .pag-producto .opcion .val s { display: none; }
+  .pag-producto .opcion .nom strong { font-size: 14px; }
+  .pag-producto .opcion .val strong { font-size: 13px; }
+
+  .barra-compra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid var(--hueso-2); box-shadow: 0 -8px 22px -14px rgba(42,35,29,.45); }
+  .barra-compra button { min-height: 54px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; line-height: 1.15; cursor: pointer; }
+  .barra-compra .bc-agregar { flex: 1 1 104px; background: #FFFFFF; color: var(--rosa); box-shadow: inset 0 0 0 2px var(--rosa); font-size: 15px; }
+  .barra-compra .bc-pedir { flex: 1 1 calc(100% - 112px); background: var(--rosa); color: #FFFFFF; font-size: 18px; }
+  .barra-compra .bc-pedir small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; }
+  .con-barra-compra .barra-t { display: none; }
+  /* WhatsApp sigue flotando: un poco más pequeño y justo encima de los botones. */
+  .con-barra-compra .fijo-abajo { padding: 0 8px calc(80px + env(safe-area-inset-bottom)); }
+  .con-barra-compra .wa-flotante { width: 46px; height: 46px; }
+}
+/* Celulares bajitos: la foto cede espacio */
+@media (max-width: 859px) and (max-height: 650px) {
+  .pag-producto .galeria-p { --foto: calc(33 * var(--alto)); }
+  .pag-producto .con-tallas .galeria-p { --foto: calc(26 * var(--alto)); }
+}
+@media (max-width: 859px) and (max-height: 600px) {
+  .pag-producto .galeria-p { --foto: calc(29 * var(--alto)); }
+  .pag-producto .con-tallas .galeria-p { --foto: calc(22 * var(--alto)); }
+  .pag-producto .compra-info { gap: 6px; }
+  .pag-producto .compra-info h1 { font-size: 22px; }
+  .pag-producto .precio-grande strong { font-size: 38px; }
+  .barra-compra button { min-height: 48px; }
+}
