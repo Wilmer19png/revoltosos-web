@@ -116,6 +116,11 @@ my @HUESOS_COMO = (
   ['Retira los huesos cuando queden pequeños', ' o con puntas, para que no los traguen enteros.'],
   ['Agua fresca a la mano', ' y todo guardado en un lugar fresco y seco.'],
 );
+# Cajas de Navidad: último día de despacho. Se esconde solo desde el 23 de diciembre de 2026 (hora de Colombia),
+# porque las cajas se siguen vendiendo después de Navidad.
+my $AVISO_NAVIDAD = qq{        <div class="aviso-gratis aviso-navidad"><svg width="26" height="26" aria-hidden="true"><use href="#i-casa"/></svg><span><strong>Último día de despacho antes de Navidad: 22 de diciembre</strong><span>Pide a tiempo si es para regalar en Nochebuena.</span></span></div>
+        <script>if (Date.now() >= Date.parse('2026-12-23T00:00:00-05:00')) document.currentScript.previousElementSibling.hidden = true;</script>
+};
 my @PREGUNTA_ENVIO_COMBO = (['¿Si le sumo otros snacks pago envío?', 'No. Si tu pedido lleva este combo, todo el pedido viaja sin costo de envío.']);
 
 # --- Contenido de cada producto --------------------------------------------------
@@ -905,6 +910,104 @@ my @productos = (
     ],
   },
 
+  # --- Cajas de Navidad 2026 (migración 037): llegan en caja con decoración navideña; no traen
+  #     envío incluido. Sin «por separado pagarías»: el usuario pidió mostrar solo el precio.
+  #     Las tres con su foto aprobada (Mini cenital-v1, Mediana ia-v4, Grande v2). ------------------------
+  {
+    id => 'caja-navidad-mini', ruta => 'caja-navidad-mini', nombre => 'Caja Navidad Mini', corto => 'la Caja Navidad Mini',
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-mini', ancho => 1254,
+    alt_foto => 'Caja Navidad Mini Revoltosos vista desde arriba: bolsa de codornicitas, oreja de cerdo y 5 patas de pollo',
+    miniaturas => galeria('caja-navidad-mini', 'Caja Navidad Mini Revoltosos vista desde arriba', 'codornicitas', 'patas', 'oreja'),
+    antetitulo => 'Caja de Navidad · razas pequeñas',
+    descripcion => '1 bolsa de codornicitas de 50 g, 5 patas de pollo y 1 oreja de cerdo, en una caja con decoración navideña. Un regalo a la medida de un perro pequeño.',
+    meta => 'Caja Navidad Mini para perros pequeños: codornicitas, 5 patas de pollo y oreja de cerdo deshidratados, en caja navideña. Sin conservantes. Pagas al recibir.',
+    trae => [pieza('codornicitas', '50 g', 1), pieza('patas5', '×5', 1), pieza('oreja', '×1', 1)],
+    trae_bajada => 'Tres snacks de un solo ingrediente, del tamaño justo para un perro pequeño.',
+    llega => [empaques('codornicitas', 'patas', 'oreja')],
+    checks => ['Llega envuelta para regalo', 'Para razas pequeñas', 'Sin conservantes', 'Hecho en Colombia'],
+    beneficios_titulo => 'Un regalo pequeño, hecho en serio.',
+    beneficios_bajada => 'Lo que va en la caja es lo que ves: snacks de un solo ingrediente, deshidratados despacio.',
+    beneficios => [
+      ['proteina', 'Un solo ingrediente', 'Cada snack es una sola cosa: codorniz, pata de pollo u oreja de cerdo.'],
+      ['aditivos', 'Sin sal, conservantes ni colorantes', 'Nada agregado: solo el snack, deshidratado.'],
+      ['calma', 'Para morder un buen rato', 'La oreja y las patas lo entretienen; las codornicitas sirven de premio.'],
+      ['paquete', 'Lista para regalar', 'Llega envuelta para regalo, con cada snack en su empaque sellado.'],
+    ],
+    para_quien => ['Razas pequeñas', 'Cachorros grandes y adultos', 'Para regalar en Navidad'],
+    uso => ['Regalo de Navidad', 'Premio diario', 'Para morder un rato'],
+    como_darlo => [
+      ['Un snack a la vez,', ' siempre bajo supervisión.'],
+      ['Ofrécelos como premio,', ' sin reemplazar su comida. Empieza con poco y mira cómo le caen.'],
+      ['Agua fresca a la mano', ' y todo guardado en un lugar fresco y seco.'],
+    ],
+    preguntas => [
+      ['¿Cómo llega?', 'Envuelta para regalo, en una caja con decoración navideña y con cada snack en su empaque sellado.'],
+      ['¿Qué caja le sirve a mi perro?', 'La Mini es para razas pequeñas, la Mediana para razas medianas y la Grande para razas grandes. Las tres están en revoltosos.netlify.app/cajas-navidad/.'],
+      ['¿Hasta cuándo despachan para Navidad?', 'El último día de despacho antes de Navidad es el 22 de diciembre. Cuánto tarda depende de tu ciudad: te lo confirmamos por WhatsApp al confirmar el pedido.'],
+    ],
+  },
+  {
+    id => 'caja-navidad-mediana', ruta => 'caja-navidad-mediana', nombre => 'Caja Navidad Mediana', corto => 'la Caja Navidad Mediana',
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-mediana', ancho => 1254,
+    alt_foto => 'Caja Navidad Mediana Revoltosos abierta: bolsa de codornicitas, 2 codornices enteras, patas de pollo y paleta de cerdo',
+    miniaturas => galeria('caja-navidad-mediana', 'Caja Navidad Mediana Revoltosos abierta', 'codornicitas', 'entera', 'patas', 'paleta'),
+    antetitulo => 'Caja de Navidad · razas medianas',
+    descripcion => '1 bolsa de codornicitas de 50 g, 2 codornices enteras, 10 patas de pollo y 1 paleta de cerdo, en una caja con decoración navideña.',
+    meta => 'Caja Navidad Mediana para perros medianos: codornicitas, 2 codornices enteras, 10 patas de pollo y paleta de cerdo deshidratados, en caja navideña. Pagas al recibir.',
+    trae => [pieza('codornicitas', '50 g', 1), pieza('entera', '×2', 1), pieza('patas10', '×10', 1), pieza('paleta', '×1', 1)],
+    trae_bajada => 'Cuatro snacks: codorniz para premiar, patas crocantes y una paleta de cerdo para sostener y morder.',
+    llega => [empaques('codornicitas', 'entera', 'patas', 'paleta')],
+    checks => ['Llega envuelta para regalo', 'Para razas medianas', 'Sin conservantes', 'Hecho en Colombia'],
+    beneficios_titulo => 'Un poco de todo, para Navidad.',
+    beneficios_bajada => 'Codorniz, pollo y cerdo en una sola caja, cada uno de un solo ingrediente.',
+    beneficios => [
+      ['proteina', 'Un solo ingrediente', 'Cada snack es una sola cosa: codorniz, pata de pollo o paleta de cerdo.'],
+      ['aditivos', 'Sin sal, conservantes ni colorantes', 'Nada agregado: solo el snack, deshidratado.'],
+      ['calma', 'Para morder un buen rato', 'La paleta es plana y fácil de sostener entre las patas.'],
+      ['novedosa', 'Tres proteínas', 'Codorniz, pollo y cerdo: para que descubra su favorito.'],
+      ['paquete', 'Lista para regalar', 'Llega envuelta para regalo, con cada snack en su empaque sellado.'],
+    ],
+    para_quien => ['Razas medianas', 'Perros que disfrutan masticar', 'Para regalar en Navidad'],
+    uso => ['Regalo de Navidad', 'Premio diario', 'Para morder un rato'],
+    como_darlo => \@HUESOS_COMO,
+    preguntas => [
+      ['¿Cómo llega?', 'Envuelta para regalo, en una caja con decoración navideña y con cada snack en su empaque sellado.'],
+      ['¿Qué caja le sirve a mi perro?', 'La Mini es para razas pequeñas, la Mediana para razas medianas y la Grande para razas grandes. Las tres están en revoltosos.netlify.app/cajas-navidad/.'],
+      ['¿Hasta cuándo despachan para Navidad?', 'El último día de despacho antes de Navidad es el 22 de diciembre. Cuánto tarda depende de tu ciudad: te lo confirmamos por WhatsApp al confirmar el pedido.'],
+    ],
+  },
+  {
+    id => 'caja-navidad-grande', ruta => 'caja-navidad-grande', nombre => 'Caja Navidad Grande', corto => 'la Caja Navidad Grande',
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-grande', ancho => 1254,
+    alt_foto => 'Caja Navidad Grande Revoltosos abierta: frasco de codornicitas, oreja de cerdo, patas de pollo, fémur y húmero de res',
+    miniaturas => galeria('caja-navidad-grande', 'Caja Navidad Grande Revoltosos abierta', 'frasco', 'patas', 'oreja', 'humero_res', 'femur_res'),
+    antetitulo => 'Caja de Navidad · razas grandes',
+    descripcion => '1 frasco de codornicitas de 100 g, 10 patas de pollo, 1 oreja de cerdo, 1 húmero de res y 1 fémur de res, en una caja con decoración navideña. Para perros grandes que muerden en serio.',
+    meta => 'Caja Navidad Grande para perros grandes: codornicitas 100 g, 10 patas de pollo, oreja de cerdo, húmero y fémur de res deshidratados, en caja navideña. Pagas al recibir.',
+    trae => [pieza('frasco', '100 g', 1), pieza('patas10', '×10', 1), pieza('oreja', '×1', 1), pieza('humero_res', '×1', 1), pieza('femur_res', '×1', 1)],
+    trae_bajada => 'Los dos huesos de res más grandes que tenemos, una oreja, patas crocantes y un frasco de codornicitas para premiar.',
+    llega => [empaques('frasco', 'patas', 'oreja', 'humero_res', 'femur_res')],
+    anatomia => $ANAT_FEMUR_RES,
+    checks => ['Llega envuelta para regalo', 'Para razas grandes', 'Sin conservantes', 'Hecho en Colombia'],
+    beneficios_titulo => 'La caja para los que muerden en serio.',
+    beneficios_bajada => 'Huesos grandes de res para los ratos largos y premios para todos los días.',
+    beneficios => [
+      ['proteina', 'Un solo ingrediente', 'Cada snack es una sola cosa: codorniz, pollo, cerdo o res.'],
+      ['aditivos', 'Sin sal, conservantes ni colorantes', 'Nada agregado: solo el snack, deshidratado.'],
+      ['hueso', 'Para morder un buen rato', 'Fémur y húmero de res, a la medida de un perro grande.'],
+      ['dientes', 'Ayuda a mantener los dientes', 'La masticación ayuda a reducir placa y sarro.'],
+      ['paquete', 'Lista para regalar', 'Llega envuelta para regalo, con cada snack en su empaque sellado.'],
+    ],
+    para_quien => ['Razas grandes', 'Perros medianos con mordida fuerte', 'Para regalar en Navidad'],
+    uso => ['Regalo de Navidad', 'Huesos para morder', 'Premio diario'],
+    como_darlo => \@HUESOS_COMO,
+    preguntas => [
+      ['¿Cómo llega?', 'Envuelta para regalo, en una caja con decoración navideña y con cada snack en su empaque sellado.'],
+      ['¿Le sirve a un perro pequeño?', 'Los huesos de res son grandes: van mejor con perros medianos y grandes. Para un perro pequeño mira la Caja Navidad Mini.'],
+      ['¿Hasta cuándo despachan para Navidad?', 'El último día de despacho antes de Navidad es el 22 de diciembre. Cuánto tarda depende de tu ciudad: te lo confirmamos por WhatsApp al confirmar el pedido.'],
+    ],
+  },
+
   # --- Combos de noviembre 2026 (migración 027): todo pedido es desde $50.000 y el envío es
   #     gratis desde $120.000. Fotos provisionales hasta tener la foto de cada combo. ---------
   {
@@ -1274,18 +1377,18 @@ for my $p (@productos) {
       . '<div><span class="caja-cantidad">' . esc($_->[1]) . '</span><strong>' . esc($_->[2]) . '</strong><span>' . esc($_->[3]) . '</span></div></article>'
     } @{ $p->{trae} };
     my @partes = map { "$_->[5]:$_->[6]" } grep { $_->[5] } @{ $p->{trae} };
-    my $separado = @partes == @{ $p->{trae} }
+    my $separado = !$p->{sin_separado} && @partes == @{ $p->{trae} }
       ? "\n      " . '<p class="combo-separado" data-combo-separado="' . join(',', @partes) . '" hidden></p>' : '';
     $trae = <<"TRAE";
   <!-- Qué trae el combo -->
   <section class="seccion" aria-labelledby="t-trae">
     <div class="contenedor">
-      <h2 class="titulo" id="t-trae">Qué trae el combo</h2>
+      <h2 class="titulo" id="t-trae">@{[ $p->{navidad} ? 'Qué trae la caja' : 'Qué trae el combo' ]}</h2>
       <p class="bajada" style="margin-top: 8px">@{[esc($p->{trae_bajada} // 'Todo llega junto, en el mismo envío.')]}</p>
       <div class="caja-grid" data-revela>
         $items
       </div>$separado
-      <a href="#comprar" class="btn btn--ancho" style="margin-top: 24px">Pedir el combo · Pagas al recibir</a>
+      <a href="#comprar" class="btn btn--ancho" style="margin-top: 24px">@{[ $p->{navidad} ? 'Pedir la caja' : 'Pedir el combo' ]} · Pagas al recibir</a>
     </div>
   </section>
 
@@ -1343,7 +1446,7 @@ ANAT
       '<article class="cerca' . ($n % 2 ? '' : ' cerca--otro') . '">'
       . '<figure class="cerca-lupa"' . ($recorte ? ' data-lupa' : '') . '>' . $img
       . ($recorte ? '<figcaption><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg>Toca para ver de cerca</figcaption>' : '')
-      . '</figure><div class="cerca-info"><span class="caja-cantidad">' . esc($t->[1]) . ' en este combo</span>'
+      . '</figure><div class="cerca-info"><span class="caja-cantidad">' . esc($t->[1]) . ($p->{navidad} ? ' en esta caja' : ' en este combo') . '</span>'
       . '<h3>' . esc($nombre) . '</h3><dl class="cerca-ficha">'
       . join('', map { '<div><dt>' . esc($_->[0]) . '</dt><dd>' . esc($_->[1]) . '</dd></div>' } @datos) . '</dl><ul>'
       . join('', map { '<li>' . esc($_) . '</li>' } @$puntos) . '</ul>'
@@ -1368,7 +1471,7 @@ CADA
 
   # Producto sin foto todavía: un recuadro "foto muy pronto" en lugar de la foto principal.
   my $principal = $p->{sin_foto}
-    ? '<span class="pendiente" style="aspect-ratio: 1 / 1; width: 100%">Foto del producto muy pronto</span>'
+    ? '<span class="pendiente" style="aspect-ratio: 1 / 1; width: 100%">' . ($p->{navidad} ? 'Foto de la caja muy pronto' : 'Foto del producto muy pronto') . '</span>'
     : qq{<img src="$f600" srcset="$f600 600w, $fgrande ${ancho}w" sizes="(min-width: 860px) 520px, 90vw" width="600" height="600" fetchpriority="high" alt="@{[esc($p->{alt_foto})]}">};
   my $precarga = $p->{sin_foto} ? '' : qq{<link rel="preload" as="image" href="$f600">\n};
   my $og = $p->{sin_foto} ? '/assets/img/og.jpg' : $fgrande;
@@ -1429,7 +1532,7 @@ COMBINA
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght\@400;500;600;700;800&display=swap">
 $precarga<link rel="stylesheet" href="/assets/css/landing.css?v=10">
-<link rel="stylesheet" href="/assets/css/tienda.css?v=27">
+<link rel="stylesheet" href="/assets/css/tienda.css?v=28">
 
 <!-- Generada con herramientas/landings/generar.pl: los cambios van allá, no aquí. -->
 <script>
@@ -1488,7 +1591,7 @@ $iconos
         <p id="compra-no-disponible" class="form-error" hidden>Este producto no está disponible por ahora. <a href="/">Mira los demás snacks</a>.</p>
         <div class="precio-grande" id="compra-precio" data-solo-disponible></div>
         <div class="aviso-gratis"><svg width="26" height="26" aria-hidden="true"><use href="#i-camion"/></svg><span>$aviso</span></div>
-        <fieldset class="opciones" id="compra-opciones-caja" data-solo-disponible>
+@{[ $p->{navidad} ? $AVISO_NAVIDAD : '' ]}        <fieldset class="opciones" id="compra-opciones-caja" data-solo-disponible>
           <legend>Elige el tamaño</legend>
           <div class="opciones-lista" id="compra-opciones"></div>
         </fieldset>
@@ -1516,7 +1619,7 @@ $iconos
   <section class="seccion" aria-labelledby="t-llega">
     <div class="contenedor">
       <h2 class="titulo" id="t-llega">Así llega a tu casa</h2>
-      <p class="bajada" style="margin: 6px 0 20px">Bien sellado, con su etiqueta y listo para premiar.</p>
+      <p class="bajada" style="margin: 6px 0 20px">@{[ $p->{navidad} ? 'Llega envuelta para regalo. Por dentro va cada snack sellado y con su etiqueta, así:' : 'Bien sellado, con su etiqueta y listo para premiar.' ]}</p>
       <div class="pista pista--foto" id="pista-llega">
         $llega
       </div>
@@ -1668,7 +1771,7 @@ $iconos
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 
-<script src="/assets/js/tienda.js?v=33"></script>
+<script src="/assets/js/tienda.js?v=34"></script>
 </body>
 </html>
 HTML

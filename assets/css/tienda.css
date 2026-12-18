@@ -209,6 +209,7 @@ body { overflow-x: clip; }
 .precio-grande strong { font-size: 32px; letter-spacing: -0.01em; }
 .precio-grande s { color: var(--tinta-2); }
 .chip-ahorro { background: var(--salvia-claro); color: var(--salvia); font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 8px; }
+.nota-precio { display: block; flex-basis: 100%; font-size: 12px; line-height: 1.35; color: var(--tinta-2); margin-top: 2px; }
 .aviso-gratis { display: flex; align-items: center; gap: 10px; background: var(--salvia); color: #FFFFFF; border-radius: 14px; padding: 10px 14px; font-size: 15px; line-height: 1.3; }
 .aviso-gratis svg { flex: none; color: var(--mostaza); }
 .aviso-gratis > span > span { display: block; color: #E6EADB; font-size: 14px; }

@@ -99,7 +99,10 @@ function indexar(datos) {
   T.porId = {};
   T.variantes.forEach((v) => {
     // El precio tachado (25 %) es solo de los combos; los snacks sueltos se muestran sin tachado.
-    if (T.prodPorId[v.producto_id].categoria !== 'Combos') v.precio_antes = null;
+    // Cajas de Navidad: el tachado es el precio que tendrán desde el 26 de diciembre; ese día deja
+    // de mostrarse solo (hay que subir el precio en la tienda: ver migración 037).
+    const cat = T.prodPorId[v.producto_id].categoria;
+    if (cat === 'Combos de Navidad' ? Date.now() >= FIN_LANZAMIENTO_NAVIDAD : cat !== 'Combos') v.precio_antes = null;
     T.porId[v.id] = v;
   });
   T.componentes = {};
@@ -160,6 +163,8 @@ async function descargarCatalogo() {
 // En la primera visita no hay nada guardado: se ve «Cargando…» (nunca un precio provisional) y el
 // respaldo entra solo si Supabase falla o tarda más de ESPERA_CATALOGO.
 const ESPERA_CATALOGO = 10000;
+const FIN_LANZAMIENTO_NAVIDAD = Date.parse('2026-12-26T00:00:00-05:00');
+const esNavidad = (v) => T.prodPorId[v.producto_id] && T.prodPorId[v.producto_id].categoria === 'Combos de Navidad';
 async function cargarCatalogo(alCambiar) {
   let guardado = null;
   try { guardado = JSON.parse(leer('rv-catalogo') || 'null'); } catch (e) {}
@@ -590,7 +595,7 @@ function iniciarBarraFija() {
 /* ---------- Catálogo en la página de inicio ---------- */
 
 let categoria = null; // null: todavía no se ha elegido ventana (se usa la inicial de la página)
-const ORDEN_VENTANAS = ['Combos', 'Huesos de res', 'Huesos de cerdo', 'Codorniz', 'Patas de pollo'];
+const ORDEN_VENTANAS = ['Combos', 'Combos de Navidad', 'Huesos de res', 'Huesos de cerdo', 'Codorniz', 'Patas de pollo'];
 let catPedida = new URLSearchParams(location.search).get('cat'); // /productos/?cat=Combos
 
 const fuego = (texto) => '<span class="etq-fuego">' + ICONO.fuego + esc(texto) + '</span>';
@@ -615,7 +620,8 @@ function tarjetaProducto(vs) {
         '<button type="button" class="btn-agregar" data-elegir="' + esc(p.id) + '" aria-haspopup="dialog" aria-label="Elegir tamaño de ' + esc(p.nombre) + '"></button>'
       : '<span class="tam">' + esc(v.nombre) + (v.detalle ? ' · ' + esc(v.detalle) : '') + '</span>' +
         '<div class="precio"><strong>' + pesos(v.precio) + '</strong>' + (v.precio_antes > v.precio ? '<s>' + pesos(v.precio_antes) + '</s>' : '') + '</div>' +
-        (p.categoria === 'Combos' ? traeHtml(v, p) : '') +
+        (esNavidad(v) && v.precio_antes > v.precio ? '<span class="nota-precio">−' + pctAhorro(v) + '% de lanzamiento · tachado: precio desde el 26 de dic.</span>' : '') +
+        (/^Combos/.test(p.categoria) ? traeHtml(v, p) : '') +
         '<button type="button" class="btn-agregar" data-agregar="' + esc(v.id) + '" aria-label="Agregar ' + esc(nombreLargo(v)) + ' al carrito"></button>') +
     '</div></article>';
 }
@@ -852,7 +858,9 @@ function pintarCompra() {
   $('#compra-opciones-caja').hidden = vs.length < 2;
   const v = T.porId[compra.variante];
   const ahorra = v.precio_antes > v.precio ? v.precio_antes - v.precio : 0;
-  $('#compra-precio').innerHTML = '<strong>' + pesos(v.precio) + '</strong>' + (ahorra ? '<s>' + pesos(v.precio_antes) + '</s><span class="chip-ahorro">−' + pctAhorro(v) + '% · Ahorras ' + pesos(ahorra) + '</span>' : '');
+  $('#compra-precio').innerHTML = '<strong>' + pesos(v.precio) + '</strong>' + (ahorra && esNavidad(v)
+    ? '<s>' + pesos(v.precio_antes) + '</s><span class="chip-ahorro">−' + pctAhorro(v) + '% de lanzamiento</span><span class="nota-precio">El precio tachado es el que tendrá desde el 26 de diciembre.</span>'
+    : ahorra ? '<s>' + pesos(v.precio_antes) + '</s><span class="chip-ahorro">−' + pctAhorro(v) + '% · Ahorras ' + pesos(ahorra) + '</span>' : '');
   $('#compra-cantidad').textContent = compra.cantidad;
   const gratisTxt = $('[data-envio-gratis-desde]');
   if (gratisTxt) gratisTxt.textContent = pesos(T.ajustes.envio_gratis_desde);
