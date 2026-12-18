@@ -978,9 +978,9 @@ my @productos = (
   },
   {
     id => 'caja-navidad-grande', ruta => 'caja-navidad-grande', nombre => 'Caja Navidad Grande', corto => 'la Caja Navidad Grande',
-    sin_separado => 1, navidad => 1, foto => 'caja-navidad-grande-llena', ancho => 1254,
-    alt_foto => 'Caja Navidad Grande Revoltosos abierta: frasco de codornicitas, tarro de patas de pollo, oreja de cerdo, fémur y húmero de res',
-    miniaturas => galeria('caja-navidad-grande-llena', 'Caja Navidad Grande Revoltosos abierta', 'frasco', 'patas', 'oreja', 'humero_res', 'femur_res'),
+    sin_separado => 1, navidad => 1, foto => 'caja-navidad-grande-arbol', ancho => 1254,
+    alt_foto => 'Caja Navidad Grande Revoltosos abierta junto al árbol: fémur de res, húmero de res, frasco de codornicitas de 100 g, bolsa de patas de pollo y oreja de cerdo',
+    miniaturas => galeria('caja-navidad-grande-arbol', 'Caja Navidad Grande Revoltosos abierta', 'frasco', 'patas', 'oreja', 'humero_res', 'femur_res'),
     antetitulo => 'Caja de Navidad · razas grandes',
     descripcion => '1 frasco de codornicitas de 100 g, 10 patas de pollo, 1 oreja de cerdo, 1 húmero de res y 1 fémur de res, en una caja con decoración navideña. Para perros grandes que muerden en serio.',
     meta => 'Caja Navidad Grande para perros grandes: codornicitas 100 g, 10 patas de pollo, oreja de cerdo, húmero y fémur de res deshidratados, en caja navideña. Pagas al recibir.',
